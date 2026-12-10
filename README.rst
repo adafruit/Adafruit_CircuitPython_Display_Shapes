@@ -65,6 +65,7 @@ Usage Example
     from adafruit_display_shapes.circle import Circle
     from adafruit_display_shapes.arc import Arc
     from adafruit_display_shapes.roundrect import RoundRect
+    from adafruit_display_shapes.triangle import Triangle
 
     splash = displayio.Group()
     board.DISPLAY.root_group = splash
