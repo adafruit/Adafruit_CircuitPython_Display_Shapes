@@ -30,11 +30,13 @@
 # 	update the sparklines `update`
 
 import random
+import sys
 import time
 
 import board
 import displayio
 import fourwire
+import supervisor
 import terminalio
 from adafruit_display_text import label
 
@@ -48,7 +50,11 @@ if "DISPLAY" not in dir(board):
     # used on your display
     from adafruit_ili9341 import ILI9341
 
-    displayio.release_displays()
+    # Release any display and its resources kept from an earlier run.
+    if sys.implementation.version[0] < 11:
+        displayio.release_displays()
+    elif supervisor.runtime.display:
+        supervisor.runtime.display.deinit()
 
     # setup the SPI bus
     spi = board.SPI()
@@ -86,6 +92,9 @@ if "DISPLAY" not in dir(board):
         auto_refresh=True,
         native_frames_per_second=90,
     )
+    # Show the REPL and errors on this display.
+    if sys.implementation.version[0] >= 11:
+        supervisor.runtime.display = display
 
     # reset the display to show nothing.
     display.root_group = None
