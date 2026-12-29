@@ -81,8 +81,7 @@ class Arc(displayio.Group):
     ) -> None:
         super().__init__(*args, **kwargs)
 
-        # shift direction by angle/2
-        self._direction = direction - angle / 2
+        self._direction = direction
         self._radius = radius
         self._angle = angle
         self._segments = segments
@@ -96,10 +95,12 @@ class Arc(displayio.Group):
         self._init_arc()
 
     def _init_arc(self):
+        start_angle = self._direction - self._angle / 2
+
         # create outer points
         points = []
         for i in range(self._segments + 1):
-            alpha = (i * self._angle / self._segments + self._direction) / 180 * math.pi
+            alpha = (i * self._angle / self._segments + start_angle) / 180 * math.pi
             x0 = int(self._radius * math.cos(alpha))
             y0 = -int(self._radius * math.sin(alpha))
             points.append((x0, y0))
@@ -107,7 +108,7 @@ class Arc(displayio.Group):
         # create inner points
         if self._arc_width > 1:
             for i in range(self._segments, -1, -1):
-                alpha = (i * self._angle / self._segments + self._direction) / 180 * math.pi
+                alpha = (i * self._angle / self._segments + start_angle) / 180 * math.pi
                 x0 = int((self._radius - self._arc_width) * math.cos(alpha))
                 y0 = -int((self._radius - self._arc_width) * math.sin(alpha))
                 points.append((x0, y0))
@@ -145,7 +146,6 @@ class Arc(displayio.Group):
     @direction.setter
     def direction(self, value):
         self._direction = value
-        self._direction = value - self.angle / 2
         self._init_arc()
 
     @property
