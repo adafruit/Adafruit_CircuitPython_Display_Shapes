@@ -129,6 +129,9 @@ class Rect(_Rectangle):
     @outline.setter
     def outline(self, color: Optional[int]) -> None:
         set_color(self._palette, _OUTLINE, color)
+        if HAS_VECTORIO:
+            # vectorio draws the outline only while it has an index, and None removes it.
+            self.outline_color_index = _OUTLINE if color is not None else None
 
     if not HAS_VECTORIO:
         # A vectorio shape can be resized, so it answers width and height itself. A bitmap
